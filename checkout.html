@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checkout</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">Jekkphone Store</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="produk.html">Produk</a>
+    <a href="contact.html">Contact</a>
+    <a href="checkout.html">Checkout</a>
+  </nav>
+</header>
+
+<div class="container checkout-box">
+  <h1>Checkout</h1>
+
+  <h3>Ringkasan Pesanan</h3>
+  <div id="checkout-items"></div>
+  <p id="checkout-total" class="price-big"></p>
+
+  <h3>Data Pembeli</h3>
+  <input type="text" id="nama" placeholder="Nama Lengkap" />
+  <input type="text" id="alamat" placeholder="Alamat Lengkap" />
+  <input type="text" id="wa" placeholder="Nomor WhatsApp" />
+
+  <h3>Metode Pembayaran</h3>
+  <select id="metode">
+    <option value="Transfer Bank">Transfer Bank</option>
+    <option value="Dana">Dana</option>
+    <option value="OVO">OVO</option>
+    <option value="ShopeePay">ShopeePay</option>
+  </select>
+
+  <button class="btn-primary" onclick="selesaikan()">Selesaikan Pembayaran</button>
+
+  <p id="status"></p>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let total = cart.reduce((sum,i)=>sum+i.price,0);
+
+const list = document.getElementById('checkout-items');
+cart.forEach(item=>{
+  const d = document.createElement('div');
+  d.innerText = item.name + ' - Rp ' + item.price;
+  list.appendChild(d);
+});
+
+document.getElementById('checkout-total').innerText = 'Total: Rp ' + total;
+
+function selesaikan(){
+  const nama = document.getElementById('nama').value;
+  const alamat = document.getElementById('alamat').value;
+  const wa = document.getElementById('wa').value;
+  const metode = document.getElementById('metode').value;
+
+  if(!nama || !alamat || !wa){
+    document.getElementById('status').innerText = 'Harap isi semua data!';
+    return;
+  }
+
+  document.getElementById('status').innerText =
+   'Pesanan diterima! Kami akan menghubungi Anda via WhatsApp untuk pembayaran ('+metode+').';
+
+  localStorage.removeItem('cart');
+}
+</script>
+</body>
+</html>
